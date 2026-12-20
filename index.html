@@ -1,82 +1,201 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" class="no-js">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Negine Demo</title>
-    <style>
-        :root {
-            --track: rgba(255, 255, 255, 0.08);
-            --bar: #fff;
-            --caption: rgba(255, 255, 255, 0.45);
-            --error: #ff8a80;
-        }
-
-        html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
-        canvas { display: block; width: 100%; height: 100%; }
-
-        #loader {
-            position: fixed;
-            inset: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 28px;
-            background: #000;
-            transition: opacity 0.6s ease;
-            z-index: 1;
-        }
-        #loader.done { opacity: 0; pointer-events: none; }
-
-        /* Исходный размер картинки (215×59): при масштабировании видны пиксели */
-        #logo {
-            max-width: 90vw;
-            opacity: 0;
-            animation: appear 0.8s ease 0.1s forwards;
-            filter: drop-shadow(0 0 24px rgba(110, 168, 255, 0.25));
-        }
-
-        #track {
-            width: 215px; /* по ширине логотипа */
-            max-width: 90vw;
-            height: 3px;
-            border-radius: 3px;
-            background: var(--track);
-            overflow: hidden;
-            opacity: 0;
-            animation: appear 0.8s ease 0.3s forwards;
-        }
-        #bar {
-            width: 0%;
-            height: 100%;
-            border-radius: 3px;
-            background: var(--bar);
-            box-shadow: 0 0 10px rgba(110, 168, 255, 0.6);
-            transition: width 0.3s ease;
-        }
-
-        #caption {
-            margin-top: -14px;
-            min-height: 1em;
-            color: var(--caption);
-            font: 12px/1 system-ui, -apple-system, "Segoe UI", sans-serif;
-            letter-spacing: 0.08em;
-            text-align: center;
-            max-width: 80vw;
-        }
-        #caption.error { color: var(--error); letter-spacing: normal; line-height: 1.4; white-space: pre-wrap; }
-
-        @keyframes appear { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-    </style>
-    <script type="module" src="./main.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>СТМ: ПО и 3D/VR-решения для промышленности</title>
+<meta name="description" content="Системы технологического моделирования: Мобиконд, 3D/VR-тренажёры, 3D-модели ЖК и заказная разработка ПО. Уфа.">
+<meta name="theme-color" content="#062a63">
+<link rel="icon" href="img/logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <canvas id="canvas" tabindex="0"></canvas>
-    <div id="loader">
-        <img id="logo" src="logo.png" alt="Negine" />
-        <div id="track"><div id="bar"></div></div>
-        <div id="caption">ЗАГРУЗКА</div>
+<a class="skip-link" href="#main">Перейти к содержанию</a>
+
+<div class="topbar"><div class="container">
+  <span>Уфа, Верхнеторговая пл., 4 (Гостиный двор), офис 618</span>
+  <a href="mailto:info@techmsys.ru">info@techmsys.ru</a>
+  <a class="push" href="tel:+79174318638"><b>+7 (917) 431-86-38</b></a>
+</div></div>
+<header class="header"><div class="container">
+  <a class="brand" href="index.html" aria-label="СТМ, на главную">
+    <img src="img/logo.png" alt="" width="42" height="42">
+    <span><span class="brand-name">СТМ</span><span class="brand-sub">Системы технологического<br>моделирования</span></span>
+  </a>
+  <nav class="nav" aria-label="Основное меню"><ul class="nav-list">
+    <li><a class="nav-link" href="index.html#solutions" aria-current="page">Решения</a></li>
+    <li class="has-sub"><a class="nav-link" href="mobikond.html">Продукты</a>
+      <div class="submenu">
+        <a href="mobikond.html"><b>Мобиконд</b><span>Мобильные обходы на предприятии</span></a>
+        <a href="trainers.html"><b>3D/VR-тренажёры</b><span>Промышленная безопасность и охрана труда</span></a>
+        <a href="zhk.html"><b>3D-модели ЖК</b><span>Для офисов продаж застройщиков</span></a>
+        <a href="development.html"><b>Разработка ПО</b><span>АСУ ТП, веб и мобильные приложения</span></a>
+      </div></li>
+    <li><a class="nav-link" href="about.html">Компания</a></li>
+    <li><a class="nav-link" href="about.html#career">Карьера</a></li>
+    <li><a class="nav-link" href="contacts.html">Контакты</a></li>
+  </ul></nav>
+  <div class="header-cta">
+    <a class="btn btn-outline" href="trainers.html#demo">3D-демо</a>
+    <a class="btn btn-primary" href="contacts.html#form">Оставить заявку</a>
+  </div>
+  <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-nav"><span></span></button>
+</div></header>
+<nav class="mobile-nav" id="mobile-nav" aria-label="Мобильное меню">
+  <a href="index.html#solutions">Решения</a>
+  <a href="mobikond.html">Продукты</a>
+  <div class="sub">
+    <a href="mobikond.html">Мобиконд</a><a href="trainers.html">3D/VR-тренажёры</a><a href="zhk.html">3D-модели ЖК</a><a href="development.html">Разработка ПО</a>
+  </div>
+  <a href="about.html">Компания</a>
+  <a href="about.html#career">Карьера</a>
+  <a href="contacts.html">Контакты</a>
+  <a class="btn btn-primary btn-block" href="contacts.html#form">Оставить заявку</a>
+  <div class="contacts"><a href="tel:+79174318638">+7 (917) 431-86-38</a><a href="mailto:info@techmsys.ru">info@techmsys.ru</a><p>Уфа, Верхнеторговая пл., 4 (Гостиный двор), офис 618</p></div>
+</nav>
+<main id="main">
+
+<section class="hero">
+  <img class="hero-bg" src="img/npz-hero.webp" alt="" width="748" height="410" fetchpriority="high">
+  <div class="container">
+    <h1>ПО и 3D/VR-решения для промышленности</h1>
+    <p class="lead">Цифровые обходы оборудования, тренажёры по охране труда в 3D и VR, модели жилых комплексов и заказная разработка. Опыт команды: АСУ ТП, АСОДУ, телемеханика.</p>
+    <div class="hero-actions">
+      <a class="btn btn-light" href="#solutions">Подобрать решение</a>
+      <a class="btn btn-ghost-light" href="trainers.html#demo">Смотреть 3D-демо</a>
     </div>
+    <p class="hero-facts">Аккредитация Минцифры · Мобиконд в реестре российского ПО · Работаем с 2020 года</p>
+  </div>
+</section>
+
+<section class="section" id="solutions"><div class="container">
+  <div class="section-head"><h2>Выберите свою отрасль</h2>
+    <p class="lead">Покажем продукты под ваши задачи.</p></div>
+  <div class="tabs" role="tablist" aria-label="Отрасли">
+    <button class="tab" role="tab" id="t-ind" aria-controls="p-ind" aria-selected="true">Промышленность</button>
+    <button class="tab" role="tab" id="t-dev" aria-controls="p-dev" aria-selected="false" tabindex="-1">Застройщики</button>
+    <button class="tab" role="tab" id="t-sw" aria-controls="p-sw" aria-selected="false" tabindex="-1">Заказная разработка</button>
+  </div>
+  <div class="tab-panel" id="p-ind" role="tabpanel" aria-labelledby="t-ind">
+    <div>
+      <h3>Цифровые обходы и обучение персонала без риска</h3>
+      <p>Для нефтегаза, энергетики и нефтехимии: контроль оборудования в реальном времени и подготовка сотрудников в виртуальной копии площадки.</p>
+      <ul class="checks"><li>Обходы с метками NFC, BLE и QR, фото дефектов, измерение температуры и вибрации</li><li>Взрывозащищённые мобильные устройства</li><li>Тренажёры по ОТиПБ без лицензионных платежей</li></ul>
+      <div class="mini-links"><a class="mini-link" href="mobikond.html"><span>Мобиконд<small>Мобильные обходы</small></span></a><a class="mini-link" href="trainers.html"><span>3D/VR-тренажёры<small>Охрана труда</small></span></a></div>
+    </div>
+    <img src="img/mobikond-scheme.webp" alt="Схема Мобиконда: производственные объекты, маршрут обхода и защищённый планшет" width="996" height="508" loading="lazy">
+  </div>
+  <div class="tab-panel" id="p-dev" role="tabpanel" aria-labelledby="t-dev" hidden>
+    <div>
+      <h3>Продажи квартир до начала строительства</h3>
+      <p>Интерактивная 3D-модель жилого комплекса для офиса продаж: покупатель гуляет по двору, заходит в подъезд и выбирает вариант ремонта.</p>
+      <ul class="checks"><li>Демонстрация на этапе проекта, котлована или свайных работ</li><li>Несколько вариантов отделки в одной модели</li><li>От 0,8 млн ₽, без подписки</li></ul>
+      <div class="mini-links"><a class="mini-link" href="zhk.html"><span>3D-модели ЖК<small>Для застройщиков</small></span></a></div>
+    </div>
+    <img src="img/zhk-laptop.webp" alt="3D-модель жилого дома на экране ноутбука" width="1150" height="585" loading="lazy">
+  </div>
+  <div class="tab-panel" id="p-sw" role="tabpanel" aria-labelledby="t-sw" hidden>
+    <div>
+      <h3>Разработка под задачи производства</h3>
+      <p>ПО для АСУ ТП, веб-приложения и мобильные приложения для Android. Выделяем команды разработки в аутсорсинг.</p>
+      <ul class="checks"><li>Опыт АСУ ТП, АСОДУ, АСКУЭ и телемеханики</li><li>C++, .NET, Python, JS/TS, PHP, Unity</li><li>Техническое сопровождение</li></ul>
+      <div class="mini-links"><a class="mini-link" href="development.html"><span>Разработка ПО<small>Под ключ</small></span></a></div>
+    </div>
+    <img src="img/mobikond-devices.webp" alt="Веб-интерфейс на ноутбуке и мобильное приложение на смартфоне" width="997" height="665" loading="lazy">
+  </div>
+</div></section>
+
+<section class="section section-soft"><div class="container">
+  <div class="stats">
+    <div class="stat"><b>2020</b><span>год основания компании</span></div>
+    <div class="stat"><b>№23985</b><span>запись Мобиконда в реестре российского ПО</span></div>
+    <div class="stat"><b>от 0,8 млн ₽</b><span>3D/VR-тренажёр или 3D-модель ЖК</span></div>
+    <div class="stat"><b>№449</b><span>приказ Минцифры об аккредитации</span></div>
+  </div>
+</div></section>
+
+<section class="section"><div class="container">
+  <div class="section-head"><h2>Продукты</h2></div>
+  <a class="flagship reveal" href="mobikond.html">
+    <div class="flagship-body">
+      <p class="kicker">Флагманский продукт</p>
+      <h3>Мобиконд</h3>
+      <p>Программный комплекс для мобильных обходов: приложение обходчика, веб-интерфейс руководителя и база данных на инфраструктуре заказчика.</p>
+      <span class="btn btn-light">Как работает Мобиконд</span>
+    </div>
+    <img src="img/mobikond-devices.webp" alt="Веб-интерфейс Мобиконда на ноутбуке и приложение на смартфоне" width="997" height="665" loading="lazy">
+  </a>
+  <div class="product-row">
+    <a class="product reveal" href="trainers.html"><img src="img/trainer-vr.webp" alt="" width="960" height="640" loading="lazy"><div class="product-body"><h3>3D/VR-тренажёры</h3><p>Обучение по охране труда в виртуальной копии производства.</p><span class="product-link">Про тренажёры</span></div></a>
+    <a class="product reveal" href="zhk.html"><img src="img/zhk-laptop.webp" alt="" width="1150" height="585" loading="lazy"><div class="product-body"><h3>3D-модели ЖК</h3><p>Виртуальные туры по дому для офисов продаж.</p><span class="product-link">Про 3D-модели</span></div></a>
+    <a class="product reveal" href="development.html"><img src="img/dev.webp" alt="" width="512" height="768" loading="lazy" class="contain"><div class="product-body"><h3>Разработка ПО</h3><p>АСУ ТП, веб-приложения и Android по техническому заданию.</p><span class="product-link">Про разработку</span></div></a>
+  </div>
+</div></section>
+
+<section class="section section-soft"><div class="container">
+  <div class="section-head"><h2>Партнёры компании</h2></div>
+  
+<div class="logos">
+  <div class="logo-tile"><img src="img/p-lukoil.webp" alt="ЛУКОЙЛ" width="360" height="202" loading="lazy"></div>
+  <div class="logo-tile"><img src="img/p-tatneft.webp" alt="ПАО «Татнефть»" width="360" height="112" loading="lazy"></div>
+  <div class="logo-tile"><img src="img/p-sberintegro.webp" alt="Сбер-Интегро" width="360" height="135" loading="lazy"></div>
+  <div class="logo-tile"><img src="img/p-agat.webp" alt="НПО «АГАТ»" width="217" height="52" loading="lazy"></div>
+  <div class="logo-tile"><img src="img/p-urai.webp" alt="ООО «Урай НПО-Сервис»" width="200" height="202" loading="lazy"></div>
+  <div class="logo-tile dark"><img src="img/p-lir.webp" alt="Лаборатория индустриальных решений" width="360" height="90" loading="lazy"></div>
+</div>
+</div></section>
+
+<section class="section"><div class="container">
+  <div class="cta-band reveal">
+    <div><h2>Обсудим ваш проект?</h2><p>Расскажите о задаче, и мы предложим решение.</p><p class="cta-alt">Или позвоните: <a href="tel:+79174318638">+7 (917) 431-86-38</a></p></div>
+    <form class="form" data-validate data-topic="Обсудим ваш проект?" novalidate>
+      <div class="form-row">
+        <div class="field"><label for="home-name">Имя</label><input class="input" id="home-name" name="name" data-rule="name" autocomplete="name"><p class="error" role="alert"></p></div>
+        <div class="field"><label for="home-contact">Телефон или email</label><input class="input" id="home-contact" name="contact" data-rule="contact" autocomplete="email"><p class="error" role="alert"></p></div>
+      </div>
+      <label class="agree"><input type="checkbox" name="agree" data-rule="agree"><span>Согласен на обработку персональных данных в соответствии с <a href="privacy.html">политикой</a><span class="error" role="alert"></span></span></label>
+      <button class="btn btn-light" type="submit">Отправить заявку</button>
+      <p class="form-status" role="status"></p>
+    </form>
+  </div>
+</div></section>
+
+</main>
+<footer class="footer"><div class="container">
+  <div class="footer-top">
+    <a class="brand" href="index.html"><img src="img/logo.png" alt="" width="42" height="42"><span><span class="brand-name">СТМ</span><span class="brand-sub">Системы технологического<br>моделирования</span></span></a>
+    <div class="footer-contacts">
+      <a class="footer-phone" href="tel:+79174318638">+7 (917) 431-86-38</a>
+      <a href="mailto:info@techmsys.ru">info@techmsys.ru</a>
+      <p>Уфа, Верхнеторговая пл., 4 (Гостиный двор), офис 618</p>
+    </div>
+  </div>
+  <nav class="footer-nav" aria-label="Разделы сайта">
+    <a href="mobikond.html">Мобиконд</a><a href="trainers.html">3D/VR-тренажёры</a><a href="zhk.html">3D-модели ЖК</a><a href="development.html">Разработка ПО</a>
+    <a href="about.html">О компании</a><a href="about.html#career">Карьера</a><a href="contacts.html">Контакты</a>
+  </nav>
+  <div class="footer-bottom">
+    <span>© 2020–<span data-year>2026</span> ООО «Системы технологического моделирования»</span>
+    <span>ИНН 0278961470 · ОГРН 1200200049664</span>
+    <a href="privacy.html">Политика обработки персональных данных</a>
+  </div>
+</div></footer>
+
+<button class="chat-toggle" type="button" aria-label="Открыть чат с помощником" aria-expanded="false" aria-controls="chat">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4V5z"/><path d="M8 10h8M8 13h5"/></svg>
+</button>
+<section class="chat" id="chat" role="dialog" aria-label="Чат-бот СТМ">
+  <div class="chat-head"><img src="img/logo.png" alt=""><div><b>Помощник СТМ</b><small>Автоматические ответы о продуктах и контактах</small></div>
+    <button class="chat-close" type="button" aria-label="Закрыть чат">×</button></div>
+  <div class="chat-log" aria-live="polite"></div>
+  <div class="quick" aria-label="Быстрые вопросы"></div>
+  <form class="chat-form"><label class="visually-hidden" for="chat-input">Ваш вопрос</label>
+    <input id="chat-input" type="text" placeholder="Напишите вопрос" autocomplete="off">
+    <button type="submit" aria-label="Отправить вопрос">➤</button></form>
+</section>
+<script src="js/main.js" defer></script>
 </body>
 </html>
